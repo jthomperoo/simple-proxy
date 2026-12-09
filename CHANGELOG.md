@@ -5,12 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [v1.5.0] - 2026-12-09
 ### Added
 - `Dockerfile` for running simple-proxy as a container (static binary on Alpine, unprivileged user).
+- Official container images for `linux/amd64` and `linux/arm64`, published to `ghcr.io/jthomperoo/simple-proxy` on
+  each release ([#18](https://github.com/jthomperoo/simple-proxy/issues/18)).
+- Signed build provenance attestations for release binaries and container images, verifiable with
+  `gh attestation verify`.
 ### Changed
-- Updated to Go 1.26 and `golang.org/x/net` v0.63.0, picking up the Go standard library and `x/net` security fixes
+- Updated to Go 1.26 and `golang.org/x/net` v0.65.0, picking up the Go standard library and `x/net` security fixes
   released since v1.4.0.
-- CI takes the Go version from `go.mod`.
+- CI builds with the latest Go 1.26 patch release and fails on reachable vulnerabilities found by `govulncheck`.
 
 ## [v1.4.0] - 2025-06-24
 ### Changed
@@ -52,7 +58,8 @@ provided in the `Proxy-Authentication` header.
         - Can choose the log verbosity with the `-v` flag.
         - Can choose to log to a file.
 
-[Unreleased]: https://github.com/jthomperoo/simple-proxy/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/jthomperoo/simple-proxy/compare/v1.5.0...HEAD
+[v1.5.0]:https://github.com/jthomperoo/simple-proxy/compare/v1.4.0...v1.5.0
 [v1.4.0]:https://github.com/jthomperoo/simple-proxy/compare/v1.3.0...v1.4.0
 [v1.3.0]:https://github.com/jthomperoo/simple-proxy/compare/v1.2.0...v1.3.0
 [v1.2.0]:https://github.com/jthomperoo/simple-proxy/compare/v1.1.1...v1.2.0

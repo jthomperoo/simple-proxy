@@ -33,7 +33,7 @@ be called from anywhere (e.g. the `/usr/bin` directory).
 You can use `wget` to download and install the program to your `/usr/bin` directory by running these commands:
 
 ```bash
-wget https://github.com/jthomperoo/simple-proxy/releases/download/v1.4.0/simple-proxy_linux_amd64.zip
+wget https://github.com/jthomperoo/simple-proxy/releases/download/v1.5.0/simple-proxy_linux_amd64.zip
 unzip -d simple-proxy simple-proxy_linux_amd64.zip
 cp simple-proxy/simple-proxy /usr/bin/simple-proxy
 rm -r simple-proxy/ simple-proxy_linux_amd64.zip
@@ -41,14 +41,24 @@ rm -r simple-proxy/ simple-proxy_linux_amd64.zip
 
 ### Docker
 
-You can build a container image from the `Dockerfile` in this repository:
+Official images for `linux/amd64` and `linux/arm64` are published to the GitHub Container Registry with each release:
 
 ```bash
-docker build --build-arg VERSION=v1.4.0 -t simple-proxy .
-docker run -p 8888:8888 simple-proxy
+docker run -p 8888:8888 ghcr.io/jthomperoo/simple-proxy:1.5.0
 ```
 
-Options are passed as arguments, e.g. `docker run -p 8888:8888 simple-proxy --basic-auth user:pass`.
+Options are passed as arguments:
+
+```bash
+docker run -p 8888:8888 ghcr.io/jthomperoo/simple-proxy:1.5.0 --basic-auth user:pass
+```
+
+You can also build the image yourself from the `Dockerfile` in this repository:
+
+```bash
+docker build --build-arg VERSION=v1.5.0 -t simple-proxy .
+docker run -p 8888:8888 simple-proxy
+```
 
 ## Usage
 

@@ -50,6 +50,10 @@ lint:
 	@echo "=============Linting============="
 	go run honnef.co/go/tools/cmd/staticcheck@v0.6.0 ./...
 
+vuln:
+	@echo "=============Checking for vulnerabilities============="
+	go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+
 format:
 	@echo "=============Formatting============="
 	gofmt -s -w .
