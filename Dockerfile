@@ -1,8 +1,10 @@
-# Build: docker build --build-arg VERSION=v1.4.0 -t simple-proxy .
+# Build: docker build --build-arg VERSION=v1.5.0 -t simple-proxy .
 # Run:   docker run -p 8888:8888 simple-proxy [options]
-FROM golang:1.27-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS builder
 
 ARG VERSION=development
+ARG TARGETOS
+ARG TARGETARCH
 
 WORKDIR /src
 
@@ -10,7 +12,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X 'main.Version=${VERSION}'" -o /out/simple-proxy .
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w -X 'main.Version=${VERSION}'" -o /out/simple-proxy .
 
 
 FROM alpine:3.24
