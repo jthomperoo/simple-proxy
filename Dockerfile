@@ -15,7 +15,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w -X 'main.Version=${VERSION}'" -o /out/simple-proxy .
 
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Pick up Alpine security fixes published since the base image was built,
 # and run as an unprivileged user.
