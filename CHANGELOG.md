@@ -11,6 +11,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 - `Dockerfile` for running simple-proxy as a container (static binary on Alpine, unprivileged user).
 - Official container images for `linux/amd64` and `linux/arm64`, published to `ghcr.io/jthomperoo/simple-proxy` on
   each release ([#18](https://github.com/jthomperoo/simple-proxy/issues/18)).
+- Signed build provenance attestations for release binaries and container images, verifiable with
+  `gh attestation verify`.
 ### Changed
 - Updated to Go 1.26 and `golang.org/x/net` v0.63.0, picking up the Go standard library and `x/net` security fixes
   released since v1.4.0.
