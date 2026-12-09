@@ -14,9 +14,9 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 - Signed build provenance attestations for release binaries and container images, verifiable with
   `gh attestation verify`.
 ### Changed
-- Updated to Go 1.26 and `golang.org/x/net` v0.63.0, picking up the Go standard library and `x/net` security fixes
+- Updated to Go 1.26 and `golang.org/x/net` v0.65.0, picking up the Go standard library and `x/net` security fixes
   released since v1.4.0.
-- CI takes the Go version from `go.mod`.
+- CI builds with the latest Go 1.26 patch release and fails on reachable vulnerabilities found by `govulncheck`.
 
 ## [v1.4.0] - 2025-06-24
 ### Changed
