@@ -1,6 +1,6 @@
 # Build: docker build --build-arg VERSION=v1.5.0 -t simple-proxy .
 # Run:   docker run -p 8888:8888 simple-proxy [options]
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
 
 ARG VERSION=development
 ARG TARGETOS
